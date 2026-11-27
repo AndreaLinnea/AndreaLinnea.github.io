@@ -8,50 +8,185 @@
 <title>Andrea Linnea</title>
 <link rel="icon" type="image/x-icon" href="Assets/Images/icon.png">
 </head>
-<body>
+<body style="margin:0%; ">
 
 
-<div class = "horizontalElement"style = "border: 10px solid black">
-	<img src = "Assets/Images/header.jpg"  style = "scale:500%;object-fit: cover;margin: 10% 25% 10% 0%;filter: grayscale(0%);">
+    <canvas id="backgroundCanvas" width="100vw " height="48vh" style="display: block; z-index: -1; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; image-rendering: pixelated; image-rendering: crisp-edges;">		</canvas>
+
+
+
+
+
+
+
+
+<div class = "HeroImage"
+style = "  
+	position:relative;
+  	display: flex;
+  	justify-content: center; overflow: hidden; 
+  	aspect-ratio: 4 / 1.3;
+    	margin: 0%, 0%,0%,0%;
+	
+">
+	<img src = "Assets/Images/header.jpg"
+	style = "
+		scale:500%;
+		object-fit: cover;
+		margin: 10% 25% 10% 0%;
+		filter: grayscale(0%);
+		
+		mask-image: linear-gradient(
+			to bottom,
+			transparent 24%, 
+			rgba(0,0,0,1) 30%, 
+			rgba(0,0,0,1) 54%,
+			transparent 72%
+		);
+
+	">
 </div>
 
 
-<div class = "horizontalElement" style = "border: 10px outset rgb(75,75,75)">
-	<h1 style = "margin: 7% 0%;font-size: 3.8vw;-webkit-text-stroke: 2px black; color: rgb(255,75,75)">
+<h2 style="position:absolute; top:-10px; right:10px">Ubisoft Game Lab Gala 2026</h2>
+
+
+
+<div class = "NamePlate" 
+	style = "  
+		position: sticky;
+  		display: flex;
+ 		justify-content:center;
+		overflow: hidden; 
+    		margin: -19% 10% 0% 10%;
+		z-index: 50;
+	">
+	<h1 style = "margin: 7% 0%;font-size: 5vw;-webkit-text-stroke: 0.1px white; color: rgb(255,75,75)">
 		Andrea Linnea
 	</h1>
-	<p style = "margin: 10% 0%;font-size: 1.8vw;position: absolute;">
-		Game Design, Game Programming, Web Development, More
+	<p style = "margin: 14% 0%;font-size: 2vw;color: white;position: absolute;-webkit-text-stroke: 0px black;">
+		<strong>Game Design, Game Programming, Web Development, More</strong>
 	</p>
 </div>
 
 
-<div class = "horizontalElement" style = "background: none;">
+
+
+<div class = "Awards" style = "
+	background: none;
+
+	margin: -5% 0% 0% 0%;
+	width: 99%;
+	z-index: 50;
+	position:absolute;
+	justify-content: center;
+  	display: flex;
+  	overflow: hidden; 
+  	aspect-ratio: 4 / 1;
+	align-items: center;
+
+">
 
   <div class = "AwardCont">
     <img src = "https://png.pngtree.com/png-vector/20221201/ourmid/pngtree-gold-leaf-laurel-wreath-vector-illustration-png-image_6485401.png"class = "AwardImg">
     <p class = "AwardTxt">
-    	Jury's Special Award<br>Ubisoft Game Lab Competition<br>2026
+    	<strong>Jury's Special Award</strong><br>Ubisoft Game Lab Competition<br>April 2026
     </p>
   </div>
-  
+
+
+    <div class = "AwardCont">
+    <img src = "https://png.pngtree.com/png-vector/20221201/ourmid/pngtree-gold-leaf-laurel-wreath-vector-illustration-png-image_6485401.png"class = "AwardImg">
+    <p class = "AwardTxt">
+    	<strong>1st Place</strong><br>Champlain Game AI Programming Competition<br>October 2025
+    </p>
+  </div>
+
+
   <div class = "AwardCont">
     <img src = "https://png.pngtree.com/png-vector/20221201/ourmid/pngtree-gold-leaf-laurel-wreath-vector-illustration-png-image_6485401.png"class = "AwardImg">
     <p class = "AwardTxt">
-    	1st Place<br>Champlain College ChampJam<br>2025
+    	<strong>1st Place</strong><br>Champlain College ChampJam<br>November 2025
     </p>
   </div>
 	
-  <div class = "AwardCont">
-    <img src = "https://png.pngtree.com/png-vector/20221201/ourmid/pngtree-gold-leaf-laurel-wreath-vector-illustration-png-image_6485401.png"class = "AwardImg">
-    <p class = "AwardTxt">
-    	1st Place<br>Champlain Game AI Programming Competition<br>2025
-    </p>
-  </div>
-  
+
+
 </div>
 
+	<div style = "margin: 15% 0% 18% 0%"></div>
+
+<div style = "	text-align: center;">
+<h1 >Featured Projects</h1>
+</div>
+
+
 	
+<div class="FeaturedProjects" style = "
+	background: none;
+
+	margin: 0% 0% 0% 0%;
+	width: 99%;
+	z-index: 50;
+	position:relative;
+	justify-content: center;
+  	display: flex;
+  	overflow: hidden; 
+  	aspect-ratio: 4 / 1;
+	align-items: center;
+
+">
+
+
+
+<div class="portfolioElement" onclick="window.location='Projects/Endolith.html';">
+	<h1 class ="portfolioText">
+		Endolith
+	</h1>
+	<img class="portfolioImage" src = "Assets/Images/blitz.gif">
+</div>
+
+
+<div class="portfolioElement" onclick="window.location='Projects/Flight.html';">
+	<h1 class ="portfolioText">
+		Flight
+	</h1>
+	<img class="portfolioImage" src = "Assets/Images/blitz.gif">
+
+		<p style = "margin: 5%;display: none;">
+			A freeing movement sandbox where you take control of a bird by moving each wing individually.
+			<br><br>
+			Movement and Physics Programming:<br>
+			Combines the input of two joysticks to determine which direction you are turning, up down left right, along with finely tuned movement functions that allows players to trade height for velocity and vice versa. All intentionally crafted to meet the pillars of freedom and mastery of movement.
+			 <br><br>
+			<a href="https://drive.google.com/file/d/1PLgKJDHRhYxqajiQwdgFv0ka38sYpit4/view?usp=sharing">Play Here</a>
+		</p>
+</div>
+
+
+
+<div class="portfolioElement" onclick="window.location='Projects/Blitz.html';">
+	<h1 class ="portfolioText">
+		Grav!ty Blitz
+	</h1>
+	<img class="portfolioImage" src = "Assets/Images/blitz.gif">
+
+		<p style = "margin: 5%;display: none;">
+			A single-input high skill ceiling, low skill floor speedrunning game with a live updating global leaderboard and a competitive spirit.
+			<br><br>
+			Replay System:<br>
+			Saves your inputs to a file to watch back or race against. Core to the pillars of player skill development, it allows players to iteratively improve by reviewing both themselves and other players via integration with the leaderboard system. 
+			 <br><br>
+			<a href="https://drive.google.com/file/d/1Xy5GYNWrlXZ_6s9inN-XfG-xevYWGHfR/view?usp=drive_link">Play Here</a>
+		</p>
+</div>
+
+</div>
+
+
+
+
+
 
 <div class="Bio">
 
@@ -70,63 +205,6 @@
 </div>
 
 
-    <canvas id="backgroundCanvas" width="100vw " height="48vh" style="display: block; z-index: -1; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; image-rendering: pixelated; image-rendering: crisp-edges;">		</canvas>
-	
-
-
-<div class="portfolioElement">
-	<img src = "Assets/Images/flight.gif">
-	<div style = "  display: flex; width: 100%;flex-direction: column; gap: 10px;align-items: center;">
-		<h1 style = "margin: 5%">
-			<a href="Projects/Endolith.html">Endolith</a>
-		</h1>
-		<p style = "margin: 5%">
-			Endolith is an Action Rogue-Like with Horror elements. You play as a creature grown to explore the resting place of an old god, mutating your own body to compete with the abominations that reside beneath the places of man. The player descends deeper and deeper through the procedurally assembled floors of the cave, fighting the hostile creatures that live there as they go. In order to adapt to these enemies, the player can mutate, changing their abilities and shaping how they interact and strategize
-			 <br><br>
-			<a href="https://www.youtube.com/watch?v=masoEDWu1is">Play Here</a>
-		</p>
-	</div>
-</div>
-
-
-<div class="portfolioElement">
-	<img src = "Assets/Images/flight.gif">
-	<div style = "  display: flex; width: 100%;flex-direction: column; gap: 10px;align-items: center;">
-		<h1 style = "margin: 5%">
-			Flight
-		</h1>
-		<p style = "margin: 5%">
-			A freeing movement sandbox where you take control of a bird by moving each wing individually.
-			<br><br>
-			Movement and Physics Programming:<br>
-			Combines the input of two joysticks to determine which direction you are turning, up down left right, along with finely tuned movement functions that allows players to trade height for velocity and vice versa. All intentionally crafted to meet the pillars of freedom and mastery of movement.
-			 <br><br>
-			<a href="https://drive.google.com/file/d/1PLgKJDHRhYxqajiQwdgFv0ka38sYpit4/view?usp=sharing">Play Here</a>
-		</p>
-	</div>
-</div>
-
-
-
-<div class="portfolioElement">
-	<img src = "Assets/Images/blitz.gif">
-	<div style = "  display: flex; width: 100%;flex-direction: column; gap: 10px;align-items: center;">
-		<h1 style = "margin: 5%">
-			Grav!ty Blitz
-		</h1>
-		<p style = "margin: 5%">
-			A single-input high skill ceiling, low skill floor speedrunning game with a live updating global leaderboard and a competitive spirit.
-			<br><br>
-			Replay System:<br>
-			Saves your inputs to a file to watch back or race against. Core to the pillars of player skill development, it allows players to iteratively improve by reviewing both themselves and other players via integration with the leaderboard system. 
-			 <br><br>
-			<a href="https://drive.google.com/file/d/1Xy5GYNWrlXZ_6s9inN-XfG-xevYWGHfR/view?usp=drive_link">Play Here</a>
-		</p>
-	</div>
-</div>
-
-<h1>This is a Heading</h1>
-<p>This is a paragraph.</p>
 
 </body>
 </html>
@@ -139,33 +217,36 @@
 /*rgb(245,240,210) */
 body {background-color: rgb(250,250,230);}
 h1   {color: rgb(255,255,255); font-family: "Press Start 2P"}/*do stuff here like font that applies to everything*/
+h2 {color: rgb(0,0,0); font-family: "Montserrat"}
 p    {color: rgb(0,0,0); font-family: "Montserrat"} 
 img{width:35%;  display: inline;justify-content: left;}
 
-	.AwardImg{
-width: 92%;
+.AwardImg{
+width: 40%;
 }
+
 .AwardCont{
+margin: -50%,0%,-50%,0%;
 display: flex;
-width: 100%;
+width: 90%;
 justify-content: center;
 align-items: center;
 overflow-wrap: break-word;
 }
 
 .AwardTxt{
-margin: -80% 36%;
 font-size: 1.2vw;
 text-align: center;
-font-weight: bold;
+font-weight: regular;
 position: absolute;
+color: white
 }
 	
 .horizontalElement {
   background-color: rgb(200,200,200);
   display: flex;
-  justify-content: 
-  center;overflow: hidden; 
+  justify-content: center;
+  overflow: hidden; 
   aspect-ratio: 4 / 1;
     margin: 5.1% 20%;
 }
@@ -180,19 +261,38 @@ position: absolute;
   width: 80%;
   margin: auto;
   margin-top: 50px;
+display: none;
+
 }
 
 .portfolioElement{
-  background-color: rgb(225,225,225);
+background:none;
+  background-color: black;
   border: 10px outset rgb(255,75,75);
-  padding: 0%;
   display: flex;
   justify-content: left;
-  align-items: top;
-  width: 50%;
-  margin: auto;
-  margin-top: 50px;
+  width: 100%;
+height: 80%;
+margin:3%;
+
+cursor:pointer;
+flex-direction: column; 
+gap: 1px;
+align-items: center;
+
 }
+
+.portfolioImage{
+width:100%;
+overflow:hidden;
+}
+
+.portfolioText{
+margin: 4%;
+font-size: 1.5vw;
+
+}
+
 
 </style>
 
@@ -227,7 +327,7 @@ position: absolute;
     const voronoiPulseStrength = .1;
     const voronoiShadeFalloffRate = 3.5;
     const voronoiShadeFalloffCurve = 1.8;
-    const canvasCenterBlockWidth = 70;
+    const canvasCenterBlockWidth = 0;//good width 70
     const canvasPixelShadeStepDistance = 3;
     const canvasPixelShadeRandomOffsetRange = 5;
 
@@ -239,7 +339,7 @@ position: absolute;
 			testVal += 10;
 			testVal = testVal % 255;
 			for(var i = 0; i < portfolioElmnts.length; i++){
-	  			portfolioElmnts[i].style.setProperty('background-color', `rgb(${Math.random() * 50},${Math.random() * 50},${Math.random() * 50})`);
+	  			//portfolioElmnts[i].style.setProperty('background-color', `rgb(${Math.random() * 50},${Math.random() * 50},${Math.random() * 50})`);
 			}
             moveVoronoi(voronoiMoveSpeed);
 			updateVoronoi();
