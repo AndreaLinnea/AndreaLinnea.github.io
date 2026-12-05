@@ -15,6 +15,14 @@
 <body style="margin:0%; ">
 
 
+
+
+
+
+
+
+
+
 	<canvas id="backgroundCanvas" width="100vw " height="48vh"
 		style="display: block; z-index: -1; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; image-rendering: pixelated; image-rendering: crisp-edges;">
 	</canvas>
@@ -52,7 +60,7 @@
 	</div>
 
 
-	<h2 style="position:absolute; top:-10px; right:10px">Ubisoft Game Lab Gala 2026</h2>
+	<h2 style="position:relative; top:-500px; right:-70; display: none;">Ubisoft Game Lab Gala 2026</h2>
 
 
 
@@ -68,7 +76,7 @@
 			Andrea Linnea
 		</h1>
 		<p style="margin: 14% 0%;font-size: 2vw;color: white;position: absolute;-webkit-text-stroke: 0px black;">
-			<strong>Game Design, Game Programming, Web Development, More</strong>
+			<strong>Game Design, Game Programming, Tech Art, More.</strong>
 		</p>
 	</div>
 
@@ -152,7 +160,7 @@
 		</div>
 
 
-		<div class="portfolioElement" onclick="window.location='Projects/Flight.html';">
+		<div  style="display: none;" class="portfolioElement" onclick="window.location='Projects/Flight.html';">
 			<h1 class="portfolioText">
 				Flight
 			</h1>
@@ -173,7 +181,7 @@
 
 
 
-		<div class="portfolioElement" onclick="window.location='Projects/Blitz.html';">
+		<div  style="display: none;"class="portfolioElement" onclick="window.location='Projects/Blitz.html';">
 			<h1 class="portfolioText">
 				Grav!ty Blitz
 			</h1>
@@ -203,23 +211,23 @@
 
 	<div class="Bio">
 
-		<img src="Assets/Images/headshot.png">
-		<div style="  display: flex; width: 100%;flex-direction: column; gap: 10px;align-items: center;">
+		<img src="Assets/Images/headshot.png" style="height:450px">
+		<div style="  display: flex; width: 100%;flex-direction: column; gap: 10px;text-align: center; align-items: center;">
 			<h1 style="margin: 5%">
-				Andrea Linnea
+				About Me
 			</h1>
-			<p style="margin: 10%">
+			<p style="margin: 0% 10% 10% 10%; color:white; font-size: 1.2vw;">
 				<b>
-					Game Designer and Programmer<br><br>
-					Worked on many projects with team sizes ranging from one to seventeen. Primariliy a systems designer
-					and programmer, and have also worked in roles for level design and narrative design. I have been,
-					and am comfortable in leadership positions such as lead design and product owner, but am just as
+					I've been making games since I was 12. I've worked on many projects with team sizes ranging from just myself to seventeen. I specilize primariliy in systems design
+					and programming, but have also worked in roles for level design and narrative design. I am
+					comfortable in leadership positions and have taken on roles such as lead design and product owner, but am just as
 					proficient adapting to any project setting.
 				</b>
 			</p>
 		</div>
 	</div>
 
+	<div style="margin: 0% 0% 10% 0%"></div>
 
 
 </body>
@@ -289,16 +297,15 @@
 	}
 
 	.Bio {
-		background-color: rgb(255, 180, 180);
+		background-color: rgba(0, 0, 0,0);
 		border: 10px outset rgb(255, 75, 75);
 		padding: 0%;
 		display: flex;
 		justify-content: left;
 		align-items: top;
-		width: 80%;
+		width: 60%;
 		margin: auto;
 		margin-top: 50px;
-		display: none;
 
 	}
 
@@ -308,7 +315,7 @@
 		border: 10px outset rgb(255, 75, 75);
 		display: flex;
 		justify-content: left;
-		width: 100%;
+		width: 30%;
 		height: 80%;
 		margin: 3%;
 
