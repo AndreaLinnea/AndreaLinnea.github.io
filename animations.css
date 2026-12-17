@@ -1,0 +1,61 @@
+.fade-in {
+    opacity: 1;
+    animation: fadeFrames 0.75s ease-in-out both;
+
+    animation-trigger: --t play-forwards play-backwards;
+    timeline-trigger-name: --t;
+    timeline-trigger-source: view();
+}
+
+@keyframes fadeFrames {
+    0% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.come-in-from-right {
+    opacity: 1;
+    animation: comeInFromRightFrames 0.75s ease-in-out both;
+
+    animation-trigger: --t play-forwards play-backwards;
+    timeline-trigger-name: --t;
+    timeline-trigger-source: view();
+}
+
+@keyframes comeInFromRightFrames {
+    0% {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}
+.come-in-from-top {
+    opacity: 1;
+    animation: comeInFromTopFrames 0.75s ease-in-out both;
+
+    animation-trigger: --t play-forwards play-backwards;
+    timeline-trigger-name: --t;
+    timeline-trigger-source: view();
+}
+
+@keyframes comeInFromTopFrames {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}

@@ -2,6 +2,11 @@
 <html>
 
 <head>
+	 <style>
+        body {
+            background-color: rgb(14, 14, 14);
+        }
+    </style>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
@@ -10,6 +15,8 @@
 
 	<title>Endolith</title>
 	<link rel="icon" type="image/x-icon" href="../Assets/Images/endolithIcon.png">
+	    <link rel="stylesheet" href="animations.css">
+
 </head>
 
 
@@ -22,15 +29,29 @@
 
 
 
-	<div
+	<div class = "come-in-from-top"
 		style="width: 100%; height: 50px;background-color: rgba(0, 0, 0,0.5);	align-items: center; 	justify-content: left;  	display: flex;">
 
+
+       	<div onclick="window.location='../index.html';"
+			style="cursor: pointer; height: 75%; background-color: rgb(30, 30, 30); margin: 5px; display: flex;align-items: center; overflow: hidden;	justify-content: center; ">
+			<img src = "../Assets/Images/icon.png" style="height: 100%;">
+		</div> 
 
 		<div onclick="window.location='../index.html';"
 			style="cursor: pointer; height: 75%; aspect-ratio: 4/1; background-color: rgb(30, 30, 30); margin: 5px; display: flex;align-items: center; 	justify-content: center; ">
 			<h2 style="color: white">Home</h2>
 		</div>
 
+		<div onclick="window.location='../projects.html';"
+			style="cursor: pointer; height: 75%; aspect-ratio: 4/1; background-color: rgb(30, 30, 30); margin: 5px; display: flex;align-items: center; 	justify-content: center; ">
+			<h2 style="color:white">Projects</h2>
+		</div>
+
+		<div onclick="window.location='../contact.html';"
+			style="cursor: pointer; height: 75%; aspect-ratio: 4/1; background-color: rgb(30, 30, 30); margin: 5px; display: flex;align-items: center; 	justify-content: center; ">
+			<h2 style="color: white">Contact</h2>
+		</div>
 
 	</div>
 
@@ -43,18 +64,14 @@
 
 	</div>
 
-	<div
-		style="width: 100%; height: 400px; background-color: rgba(0, 0, 0,0);	align-items: center; 	justify-content: center;  	display: flex;">
+	<div class="horizontal-group">
 
-		<div
-			style="overflow: hidden;width: 40%; aspect-ratio: 2/1.2; background-color: rgba(30, 30, 30, 0.5); margin: 10px; text-align: center; align-items: center; 	justify-content: center;">
+		<div class="content-box">
 
 			<h2 style="color: white; margin: 5%">Overview</h2>
 
-
-
 			<p style="margin: 0% 10% 10% 10% ;color: white;">
-				Endolith is an Action Rogue-Like with Horror elements. You play as a creature grown to explore the
+				&emsp;&emsp;Endolith is an Action Rogue-Like with Horror elements. You play as a creature grown to explore the
 				resting
 				place of an old god, mutating your own body to compete with the abominations that reside beneath the
 				places
@@ -66,36 +83,34 @@
 			</p>
 		</div>
 
-		<div
-			style="overflow: hidden;width: 40%; aspect-ratio: 2/1.2; background-color: rgba(30, 30, 30, 0.5); margin: 10px; display: flex;align-items: center; 	justify-content: center;">
-			<video src="../Assets/Images/endolithTrailer.mp4" controls autoplay muted loop style="width: 100%;">  Your browser does not support HTML video.
-</video>
+		<div class="content-box">
+			<video src="../Assets/Images/endolithTrailer.mp4" controls autoplay muted loop style="width: 100%;"> Your
+				browser does not support HTML video.</video>
 		</div>
 
 
 	</div>
 
-	<div
-		style="width: 100%; height: 400px; background-color: rgba(0, 0, 0,0);	align-items: center; 	justify-content: center;  	display: flex;">
+	<div class="horizontal-group">
 
-		<div
-			style="overflow: hidden;width: 40%; aspect-ratio: 2/1.2; background-color: rgba(30, 30, 30, 0.5); margin: 10px; text-align: center;align-items: center; 	justify-content: center;">
+		<div class="content-box">
 
 			<h2 style="color: white; margin: 5%">Project Details</h2>
 
 
 			<p style="margin: 0% 10% 10% 10% ;color: white;">
-				<strong>Team Size:</strong>      8 <br><br>
-				<strong>Project Timeline:</strong>      11 Weeks <br><br>
-				<strong>Role:</strong>      Technical Designer and Programmer<br><br>
-				<strong>Key Contributions:</strong>      Systems Design, Enemy Behavior Programming, Procedural Level Design, VFX <br><br>
+				<strong>Team Size:</strong> 8 <br><br>
+				<strong>Project Timeline:</strong> 11 Weeks <br><br>
+				<strong>Role:</strong> Technical Designer and Programmer<br><br>
+				<strong>Key Contributions:</strong> Systems Design, Enemy Behavior Programming, Procedural Level Design,
+				VFX <br><br>
 
 			</p>
 		</div>
 
-		<div
-			onclick="window.open('https://pricedown.itch.io/endolith')" style="cursor:pointer; background-size: 100%; background-image: url('../Assets/Images/endolithSS.png'); width: 40%; aspect-ratio: 2/1.2; overflow: hidden;background-color: rgba(30, 30, 30, 0); margin: 10px; display: flex;align-items: center; 	justify-content: center;">
-					<h1 style="color: white; margin: 5%">Play</h1>
+		<div class="content-box" onclick="window.open('https://pricedown.itch.io/endolith')"
+			style="cursor:pointer; background-size: 100%; background-image: url('../Assets/Images/endolithSS.png'); display: flex;">
+			<h1 style="color: white; margin: 5%">Play</h1>
 
 		</div>
 
@@ -110,7 +125,7 @@
 <style>
 	/*rgb(245,240,210) */
 	body {
-		background-color: rgb(250, 250, 230);
+		background-color: rgb(14, 14, 14);
 	}
 
 	h1 {
@@ -129,9 +144,27 @@
 		font-family: "Montserrat"
 	}
 
-	img {
-		width: 35%;
-		display: inline;
-		justify-content: left;
+
+
+	.horizontal-group {
+		width: 100%;
+		height: 400px;
+		background-color: rgba(0, 0, 0, 0);
+		align-items: center;
+		justify-content: center;
+		display: flex;
+	}
+
+	.content-box {
+		overflow: hidden;
+		width: 40%;
+		aspect-ratio: 16/9;
+		background-color: rgba(30, 30, 30, 0.5);
+		margin: 10px;
+		text-align: left;
+		align-items: center;
+		justify-content: center;
+		display: flex;
+		 flex-direction: column;
 	}
 </style>
