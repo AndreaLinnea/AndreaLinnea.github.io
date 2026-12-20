@@ -4,11 +4,11 @@
             "title": "Endolith",
             "featured": true,
             "teamSize": 8,
-            "dateStarted": "September 2026",
-            "dateEnded": 77,
+            "dateStarted": 1788321600,
+            "dateEnded": 0,
             "description": "hello world",
             "type": "Game",
-            "tags": ["Dungeon Crawler","Survival Horror",  "Rouglite"],
+            "tags": ["Dungeon Crawler","Survival Horror",  "Roguelite"],
             "role": "I did some things",
             "page": "Projects/Endolith.html",
             "image": "Assets/Images/endolithSS.png"
@@ -16,9 +16,9 @@
         {
             "title": "Grav!ty Blitz",
             "featured": false,
-
+            "dateStarted": 0,
+            "dateEnded": 0,
             "teamSize": 1
-
         },
         {
             "title": "Flight",
