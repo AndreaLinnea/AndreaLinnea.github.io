@@ -95,8 +95,8 @@
 
         <select id="sortSelect" onchange="refreshTable();" class="sortingElement">
             <option value="No Sorting">No Sorting</option>
-            <option value="Team Size">Team Size</option>
-            <option value="Project Length">Project Length</option>
+            <!-- <option value="Team Size">Team Size</option>
+            <option value="Project Length">Project Length</option> -->
         </select>
 
         <div class="sortingElement" id="resultsNumber"
@@ -254,23 +254,35 @@
 <script>
         var allProjectsData = JSON.parse(projectsDataJSON);
 
-        // var typeDropdownHTML = `<option value="All Types">All Types</option>`;
+        var typeDropdownHTML = `<option value="All Types">All Types</option>`;
+        var types = [];
+        for (var i = 0; i < allProjectsData.length; i++) {
+            if(!types.includes(allProjectsData[i].type) && allProjectsData[i].type != null){
+                types.push(allProjectsData[i].type);
+                typeDropdownHTML += `<option value="${allProjectsData[i].type}">${allProjectsData[i].type}</option>`;
+            }
+        }
+        document.getElementById("typeSelect").innerHTML = typeDropdownHTML;
 
-        // for (var i = 0; i < allProjectsData.length; i++) {
-        //     dropdownHTML += `<option value="${allProjectsData[i].type}">${allProjectsData[i].type}</option>`;
-
-        
-        // }
-
-        // var typeSelect = document.getElementById("typeSelect").value;
-
-
+        var tagsDropdownHTML = `<option value="All Tags">All Tags</option>`;
+        var tags = [];
+        for (var i = 0; i < allProjectsData.length; i++) {
+            if(allProjectsData[i].tags != null){
+            for(var j = 0; j < allProjectsData[i].tags.length; j++){
+                if(!tags.includes(allProjectsData[i].tags[j])){
+                    tags.push(allProjectsData[i].tags[j]);
+                    tagsDropdownHTML += `<option value="${allProjectsData[i].tags[j]}">${allProjectsData[i].tags[j]}</option>`;
+                }
+            }
+        }
+        }
+        document.getElementById("tagSelect").innerHTML = tagsDropdownHTML;
 
     refreshTable();
 
     function refreshTable() {
         console.log("is this working?");
-        var searchBar = document.getElementById("searchBar").value;
+        var searchBar =  document.getElementById("searchBar").value.toLowerCase();
         var typeSelect = document.getElementById("typeSelect").value;
         typeSelect = typeSelect == "All Types" ? "" : typeSelect;
         var tagSelect = document.getElementById("tagSelect").value;
@@ -287,14 +299,14 @@
 
         for (var i = 0; i < allProjectsData.length; i++) {
             if (
-                (searchBar == "" || allProjectsData[i].title.includes(searchBar)) &&
+                (searchBar == "" || allProjectsData[i].title.toLowerCase().includes(searchBar)) &&
                 (typeSelect == "" || (allProjectsData[i].type != null? allProjectsData[i].type:"")== typeSelect) &&
                 (tagSelect == "" || (allProjectsData[i].tags != null? allProjectsData[i].tags:"").includes(tagSelect))
             ) 
             { projectsData.push(allProjectsData[i]); }
         }
 
-        document.getElementById("resultsNumber").innerText = projectsData.length
+        document.getElementById("resultsNumber").innerText = projectsData.length + (projectsData.length == 1?" Result":" Results");
 
         // var tableHTML = `            
         //     <tr>
