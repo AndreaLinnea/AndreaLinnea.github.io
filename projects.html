@@ -94,7 +94,11 @@
         </select>
 
         <select id="sortSelect" onchange="refreshTable();" class="sortingElement">
-            <option value="No Sorting">No Sorting</option>
+            <option value="featured">By Featured</option>
+            <option value="!title">By Title</option>
+            <option value="teamSize">By Team Size</option>
+            <option value="projectLength">By Project Length</option>
+
             <!-- <option value="Team Size">Team Size</option>
             <option value="Project Length">Project Length</option> -->
         </select>
@@ -245,6 +249,12 @@
         border: none;
         margin: 5%;
     }
+
+    .featured{
+                outline: 5px solid rgba(255, 75, 57,0.3);
+
+    }
+
 </style>
 
 <script type="text/javascript" src="voronoiBackground.js"></script>
@@ -256,39 +266,45 @@
 
         var typeDropdownHTML = `<option value="All Types">All Types</option>`;
         var types = [];
+        var tagsDropdownHTML = `<option value="All Tags">All Tags</option>`;
+        var tags = [];
+
+
         for (var i = 0; i < allProjectsData.length; i++) {
+
+
             if(!types.includes(allProjectsData[i].type) && allProjectsData[i].type != null){
                 types.push(allProjectsData[i].type);
                 typeDropdownHTML += `<option value="${allProjectsData[i].type}">${allProjectsData[i].type}</option>`;
             }
-        }
-        document.getElementById("typeSelect").innerHTML = typeDropdownHTML;
 
-        var tagsDropdownHTML = `<option value="All Tags">All Tags</option>`;
-        var tags = [];
-        for (var i = 0; i < allProjectsData.length; i++) {
             if(allProjectsData[i].tags != null){
-            for(var j = 0; j < allProjectsData[i].tags.length; j++){
-                if(!tags.includes(allProjectsData[i].tags[j])){
-                    tags.push(allProjectsData[i].tags[j]);
-                    tagsDropdownHTML += `<option value="${allProjectsData[i].tags[j]}">${allProjectsData[i].tags[j]}</option>`;
+                for(var j = 0; j < allProjectsData[i].tags.length; j++){
+                    if(!tags.includes(allProjectsData[i].tags[j])){
+                        tags.push(allProjectsData[i].tags[j]);
+                        tagsDropdownHTML += `<option value="${allProjectsData[i].tags[j]}">${allProjectsData[i].tags[j]}</option>`;
+                    }
                 }
             }
+
+            allProjectsData[i].projectLength = (allProjectsData[i].dateEnded >0 && allProjectsData[i].dateEnded != null? allProjectsData[i].dateEnded:Date.now() / 1000) - (allProjectsData[i].dateStarted  ?? Date.now() / 1000);
         }
-        }
+
+        document.getElementById("typeSelect").innerHTML = typeDropdownHTML;
         document.getElementById("tagSelect").innerHTML = tagsDropdownHTML;
 
     refreshTable();
 
     function refreshTable() {
         console.log("is this working?");
+
         var searchBar =  document.getElementById("searchBar").value.toLowerCase();
         var typeSelect = document.getElementById("typeSelect").value;
         typeSelect = typeSelect == "All Types" ? "" : typeSelect;
         var tagSelect = document.getElementById("tagSelect").value;
         tagSelect = tagSelect == "All Tags" ? "" : tagSelect;
         var sortSelect = document.getElementById("sortSelect").value;
-        sortSelect = sortSelect == "No Sorting" ? "" : sortSelect;
+        sortSelect = sortSelect == "No Sorting" ? "title" : sortSelect;
 
         console.log(searchBar);
         console.log(typeSelect);
@@ -300,7 +316,7 @@
         for (var i = 0; i < allProjectsData.length; i++) {
             if (
                 (searchBar == "" || allProjectsData[i].title.toLowerCase().includes(searchBar)) &&
-                (typeSelect == "" || (allProjectsData[i].type != null? allProjectsData[i].type:"")== typeSelect) &&
+                (typeSelect == "" || (allProjectsData[i].type ?? "")== typeSelect) &&
                 (tagSelect == "" || (allProjectsData[i].tags != null? allProjectsData[i].tags:"").includes(tagSelect))
             ) 
             { projectsData.push(allProjectsData[i]); }
@@ -308,13 +324,40 @@
 
         document.getElementById("resultsNumber").innerText = projectsData.length + (projectsData.length == 1?" Result":" Results");
 
-        // var tableHTML = `            
-        //     <tr>
-        //         <th>Title</th>
-        //         <th>Team Size</th>
-        //         <th>Length</th>
-        //     </tr>
-        // `;
+
+
+        
+        function megaSort(sortParam,isInverted ){
+
+ 
+            return function(a,b){
+                
+                let first = a[sortParam];
+                let second = b[sortParam];
+                if(first > second){
+                    return isInverted ? 1 : -1;
+                }else if(first < second){
+                    return isInverted ? -1 : 1;
+                }else{
+                    return 0;
+                }
+            }
+        }
+
+
+                    console.log("before: "+sortSelect);
+
+    let isInverted = false;
+    if(sortSelect[0] == "!"){console.log("it is inverted"); isInverted = !isInverted; sortSelect = sortSelect.replace("!", ""); }
+    projectsData.sort(megaSort(sortSelect,isInverted));
+
+        console.log("after "+sortSelect);
+        
+
+
+
+
+
         var tableHTML = ""
 
         for (var i = 0; i < projectsData.length; i++) {
@@ -343,8 +386,8 @@
             dateEnded = projectsData[i].dateEnded > 0 ? new Date(dateEnded * 1000).toLocaleDateString() : "Ongoing"
 
             console.log(projectsData[i]);
-            tableHTML += `<tr class = "come-in-from-right" onclick="window.location='${projectsData[i].page}';" style =  "--bg-image: url(${projectsData[i].image})";>`;
-            tableHTML += `<td class = "tableHeader"> <h1 class = "tableHeaderTxt">${projectsData[i].title}</h1><h2>${projectsData[i].type}</h2></td>`;
+            tableHTML += `<tr class = "come-in-from-right${projectsData[i].featured ? " featured": ""}" onclick="window.location='${projectsData[i].page}';" style =  "--bg-image: url(${projectsData[i].image}); ";>`;
+            tableHTML += `<td class = "tableHeader"> <h1 class = "tableHeaderTxt">${projectsData[i].title}</h1><h2>${(projectsData[i].featured ? " Featured ": "") + projectsData[i].type}</h2></td>`;
             tableHTML += `<td class = "tableTags">`
             if (projectsData[i].tags != null) {
                 for (var tag = 0; tag < projectsData[i].tags.length; tag++) {
@@ -362,7 +405,7 @@
 
             </h2></td>`;
             tableHTML += `</tr>`;
-            console.log(tableHTML);
+            //console.log(tableHTML);
 
         }
 

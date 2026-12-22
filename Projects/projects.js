@@ -24,6 +24,8 @@
             "title": "Flight",
             "teamSize": 2,
             "timespan": 14,
+            "tags": ["Open World"],
+
             "page": "Projects/Endolith.html",
             "image": "Assets/Images/endolithSS.png"
         },
