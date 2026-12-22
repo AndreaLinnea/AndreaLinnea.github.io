@@ -18,13 +18,15 @@
             "featured": false,
             "dateStarted": 0,
             "dateEnded": 0,
-            "teamSize": 1
+            "teamSize": 1,
+                        "type": "Game"
         },
         {
             "title": "Flight",
             "teamSize": 2,
             "timespan": 14,
             "tags": ["Open World"],
+            "type": "Game",
 
             "page": "Projects/Endolith.html",
             "image": "Assets/Images/endolithSS.png"

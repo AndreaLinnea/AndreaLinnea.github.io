@@ -62,20 +62,20 @@
   		display: flex;
  		justify-content:center;
 		overflow:visible; 
-    		margin: 5% 10% 7% 10%;
+    		margin: 5% 10% 5% 10%;
 		z-index: 50;
         pointer-events: none;
 	">
         <h1 style="margin: 0% 0%;font-size: 5vw;-webkit-text-stroke: 0.1px white; color: rgb(255,75,75)">
             All Projects
         </h1>
-        <h2 style="margin: 7% 0%;font-size: 2vw; position: absolute;">
+        <h2 style="margin: 7% 0%;font-size: 2vw; position: absolute; display: none;">
             Sort by Name, Team Size, Length, etc.
         </h2>
     </div>
 
     <div style="margin: 0% 5% 0% 5%; height: 25px; display:flex; align-items: center;">
-        <input id="searchBar" oninput="refreshTable();" class="sortingElement" type="text" placeholder="Search..">
+        <input id="searchBar" oninput="refreshTable();" class="sortingElement" type="text" placeholder="Search Titles..">
 
 
         <select id="typeSelect" onchange="refreshTable();" class="sortingElement">
@@ -98,7 +98,8 @@
             <option value="!title">By Title</option>
             <option value="teamSize">By Team Size</option>
             <option value="projectLength">By Project Length</option>
-
+            <option value="dateStarted">By Start Date</option>
+            <option value="dateEnded">By End Date</option>
             <!-- <option value="Team Size">Team Size</option>
             <option value="Project Length">Project Length</option> -->
         </select>
@@ -228,9 +229,9 @@
     }
 
     .sortingElement {
-        width: 10%;
+        width: 12%;
         height: 100%;
-        margin: 0% 5% 0% 0%;
+        margin: 0% 4% 0% 0%;
         justify-self: right;
         background-color: rgba(122, 122, 122, 0.3);
         outline: 5px solid rgb(91, 91, 91);
@@ -251,7 +252,8 @@
     }
 
     .featured{
-                outline: 5px solid rgba(255, 75, 57,0.3);
+        outline: 5px solid rgba(255, 75, 57,0.5);
+        background-color: rgba(255, 75, 75, 0.2);
 
     }
 
@@ -272,6 +274,11 @@
 
         for (var i = 0; i < allProjectsData.length; i++) {
 
+            allProjectsData[i].type = allProjectsData[i].type  ?? "Miscellaneous";
+            allProjectsData[i].dateEnded = allProjectsData[i].dateEnded  ?? 0;
+            allProjectsData[i].dateStarted = allProjectsData[i].dateStarted  ?? 0;
+            allProjectsData[i].projectLength = allProjectsData[i].dateEnded > 0 ? allProjectsData[i].dateEnded : Math.floor(Date.now() / 1000) - allProjectsData[i].dateStarted > 0 ? allProjectsData[i].dateStarted : Math.floor(Date.now() / 1000);
+ 
 
             if(!types.includes(allProjectsData[i].type) && allProjectsData[i].type != null){
                 types.push(allProjectsData[i].type);
@@ -286,8 +293,6 @@
                     }
                 }
             }
-
-            allProjectsData[i].projectLength = (allProjectsData[i].dateEnded >0 && allProjectsData[i].dateEnded != null? allProjectsData[i].dateEnded:Date.now() / 1000) - (allProjectsData[i].dateStarted  ?? Date.now() / 1000);
         }
 
         document.getElementById("typeSelect").innerHTML = typeDropdownHTML;
@@ -317,7 +322,7 @@
             if (
                 (searchBar == "" || allProjectsData[i].title.toLowerCase().includes(searchBar)) &&
                 (typeSelect == "" || (allProjectsData[i].type ?? "")== typeSelect) &&
-                (tagSelect == "" || (allProjectsData[i].tags != null? allProjectsData[i].tags:"").includes(tagSelect))
+                (tagSelect == "" || (allProjectsData[i].tags??"").includes(tagSelect))
             ) 
             { projectsData.push(allProjectsData[i]); }
         }
@@ -363,15 +368,18 @@
         for (var i = 0; i < projectsData.length; i++) {
 
             var timeEnded = projectsData[i].dateEnded > 0 ? projectsData[i].dateEnded : Date.now() / 1000;
+            let timeStarted = projectsData[i].dateStarted > 0 ? projectsData[i].dateStarted : Date.now() / 1000;
             console.log(projectsData[i].dateEnded);
             console.log(Date.now() / 1000);
             console.log(timeEnded);
 
-            var secondsRemainder = timeEnded - projectsData[i].dateStarted;
+            var secondsRemainder = timeEnded - timeStarted;
             var timePassed = "";
             //timePassed += Math.floor(secondsRemainder / 31556926) + " Years, "; secondsRemainder = secondsRemainder % 31556926;
             //timePassed += Math.floor(secondsRemainder / 2629743 ) + " Months, "; secondsRemainder = secondsRemainder % 2629743;
-            if (secondsRemainder / 604800 > 1) {
+            if(secondsRemainder <= 0){
+                timePassed += "Haven't been counting";
+            }else if (secondsRemainder / 604800 > 1) {
                 timePassed += Math.floor(secondsRemainder / 604800);
                 timePassed += projectsData[i].dateEnded == 0 ? "+" : "";
                 timePassed += " Weeks";
@@ -383,7 +391,9 @@
                 timePassed += " Days";
                 secondsRemainder = secondsRemainder % 86400;
             }
-            dateEnded = projectsData[i].dateEnded > 0 ? new Date(dateEnded * 1000).toLocaleDateString() : "Ongoing"
+            console.log("now " + Math.floor(Date.now()/1000));
+            console.log("then " + projectsData[i].dateEnded)
+            var dateEnded = projectsData[i].dateEnded != 0 ? new Date(projectsData[i].dateEnded * 1000).toLocaleDateString() : "Ongoing"
 
             console.log(projectsData[i]);
             tableHTML += `<tr class = "come-in-from-right${projectsData[i].featured ? " featured": ""}" onclick="window.location='${projectsData[i].page}';" style =  "--bg-image: url(${projectsData[i].image}); ";>`;
