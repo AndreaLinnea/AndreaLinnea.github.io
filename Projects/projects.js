@@ -8,7 +8,7 @@
             "dateEnded": 0,
             "description": "hello world",
             "type": "Game",
-            "tags": ["Dungeon Crawler","Survival Horror",  "Roguelite"],
+            "tags": ["Dungeon Crawler","Survival Horror",  "Roguelite","Leaderboard"],
             "role": "I did some things",
             "page": "Projects/Endolith.html",
             "image": "Assets/Images/endolithSS.png"
@@ -19,7 +19,8 @@
             "dateStarted": 0,
             "dateEnded": 0,
             "teamSize": 1,
-                        "type": "Game"
+            "tags": ["Speedrunning","Leaderboard"],            
+            "type": "Game"
         },
         {
             "title": "Flight",

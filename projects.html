@@ -167,11 +167,11 @@
     }
 
     tr {
-        height: 0px;
+        --row-height: 200px;
+                height: var(--row-height);
+
         outline: 5px solid rgb(91, 91, 91);
-        height: 12vw;
         position: relative;
-        /*overflow: hidden;*/
         --bg-image: url("default-image.png");
         z-index: 0;
         background-color: rgba(122, 122, 122, 0.3);
@@ -207,7 +207,24 @@
     }
 
     .tableTags {
+                        width: 30%;
+
+        width: fit-content;
         margin: 0%;
+         height: 8px;
+    }
+
+    .tagsWrapper{
+                width: 100%;
+gap:0px;
+        flex-wrap:wrap;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+/*min-height: 0;
+overflow: auto;
+*/                height: var(--row-height);
+
     }
 
     .tableInfo {
@@ -222,17 +239,17 @@
         display: flex;
         width: fit-content;
         height: 10px;
-        margin: 3%;
+        margin: 2%;
         text-align: center;
         align-items: center;
         padding: 2%;
+        cursor: cell;
     }
 
     .sortingElement {
         width: 12%;
         height: 100%;
         margin: 0% 4% 0% 0%;
-        justify-self: right;
         background-color: rgba(122, 122, 122, 0.3);
         outline: 5px solid rgb(91, 91, 91);
         border: none;
@@ -289,7 +306,7 @@
                 for(var j = 0; j < allProjectsData[i].tags.length; j++){
                     if(!tags.includes(allProjectsData[i].tags[j])){
                         tags.push(allProjectsData[i].tags[j]);
-                        tagsDropdownHTML += `<option value="${allProjectsData[i].tags[j]}">${allProjectsData[i].tags[j]}</option>`;
+                        tagsDropdownHTML += `<option value="${allProjectsData[i].tags[j]}" >${allProjectsData[i].tags[j]}</option>`;
                     }
                 }
             }
@@ -398,16 +415,16 @@
             console.log(projectsData[i]);
             tableHTML += `<tr class = "come-in-from-right${projectsData[i].featured ? " featured": ""}" onclick="window.location='${projectsData[i].page}';" style =  "--bg-image: url(${projectsData[i].image}); ";>`;
             tableHTML += `<td class = "tableHeader"> <h1 class = "tableHeaderTxt">${projectsData[i].title}</h1><h2>${(projectsData[i].featured ? " Featured ": "") + projectsData[i].type}</h2></td>`;
-            tableHTML += `<td class = "tableTags">`
+            tableHTML += `<td class = "tableTags"> <div class= "tagsWrapper">`
             if (projectsData[i].tags != null) {
                 for (var tag = 0; tag < projectsData[i].tags.length; tag++) {
-                    tableHTML += `<div class="projectTag"><p>`;
+                    tableHTML += `<div class="projectTag" onClick="let elem = document.getElementById('tagSelect'); elem.value ='${projectsData[i].tags[tag]}'; elem.dispatchEvent(new Event('change')); event.stopPropagation();"><p>`;
                     tableHTML += `${projectsData[i].tags[tag]}<br>`
                     tableHTML += `</p></div>`;
 
                 }
             }
-            tableHTML += `</td>`;
+            tableHTML += `</div></td>`;
             tableHTML += `<td class = "tableInfo"><h2>
             Date Completed: ${dateEnded}<br>
             Project Length: ${timePassed} <br>
