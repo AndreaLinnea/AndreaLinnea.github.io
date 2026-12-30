@@ -104,6 +104,8 @@
             <option value="Project Length">Project Length</option> -->
         </select>
 
+        <div class="sortingElement"  id="swapButton" style="width: fit-content; padding: 0px 2px; cursor: pointer;" value="false" onclick="let ele = document.getElementById('swapButton'); ele.value = !ele.value;  ele.children[0].style.transform = `rotate(${180 * ele.value}deg)`;refreshTable();"> <img src="Assets/Images/sortDirectionIcon.png" style="transform: rotate(0deg); height: 85%;image-rendering: crisp-edges;"></div>
+
         <div class="sortingElement" id="resultsNumber"
             style="justify-self: right;margin-inline-start: auto; margin-right: 0%;width: fit-content;">26</div>
 
@@ -291,6 +293,8 @@ overflow: auto;
 
         for (var i = 0; i < allProjectsData.length; i++) {
 
+            // default setting
+            allProjectsData[i].featured = allProjectsData[i].featured  ?? false;
             allProjectsData[i].type = allProjectsData[i].type  ?? "Miscellaneous";
             allProjectsData[i].dateEnded = allProjectsData[i].dateEnded  ?? 0;
             allProjectsData[i].dateStarted = allProjectsData[i].dateStarted  ?? 0;
@@ -369,7 +373,7 @@ overflow: auto;
 
                     console.log("before: "+sortSelect);
 
-    let isInverted = false;
+    let isInverted = document.getElementById('swapButton').value;
     if(sortSelect[0] == "!"){console.log("it is inverted"); isInverted = !isInverted; sortSelect = sortSelect.replace("!", ""); }
     projectsData.sort(megaSort(sortSelect,isInverted));
 
