@@ -5,11 +5,22 @@
 
 	const canvas = document.getElementById("voronoiBackgroundCanvas");
 	const ctx = canvas.getContext("2d", { willReadFrequently: true });
-	const canvasWidth = canvas.width;
-	const canvasHeight = canvas.height;
-	const imageData = ctx.createImageData(canvasWidth, canvasHeight);
-	const data = imageData.data;
-	ctx.imageSmoothingEnabled = false;
+	let canvasWidth;
+	let canvasHeight;
+	let imageData;
+	let data;
+
+	function resizeCanvas(){
+		canvas.height = canvas.width * (window.innerHeight  / window.innerWidth );
+		canvasWidth = canvas.width;
+		canvasHeight = canvas.height;
+		imageData = ctx.createImageData(canvasWidth, canvasHeight);
+		data = imageData.data;
+		ctx.imageSmoothingEnabled = false;
+	}
+	window.addEventListener('resize', resizeCanvas);
+	resizeCanvas();
+
 
 	// internal variables init
 	const thisRandomSeed = Math.round(Math.random() * 1000);
